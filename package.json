@@ -1,0 +1,25 @@
+{
+  "name": "axiovital",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AxioVital Provider Environment - Healthcare Workstation Platform",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:desktop": "turbo run dev --filter=@axiovital/desktop",
+    "build": "turbo run build",
+    "build:desktop": "turbo run build --filter=@axiovital/desktop",
+    "package:desktop": "turbo run package --filter=@axiovital/desktop",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rimraf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.3",
+    "prettier": "^3.5.3"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

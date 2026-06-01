@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id        String    @id @default(uuid())
+  name      String
+  type      String    @default("HOSPITAL") // HOSPITAL, CLINIC, LAB, PHARMACY
+  status    String    @default("ACTIVE")   // ACTIVE, SUSPENDED, PENDING
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  licenses  License[]
+
+  @@map("tenants")
+}
+
+model License {
+  id         String    @id @default(uuid())
+  key        String    @unique
+  tenantId   String
+  tenant     Tenant    @relation(fields: [tenantId], references: [id])
+  plan       String    @default("ENTERPRISE") // BASIC, PROFESSIONAL, ENTERPRISE
+  status     String    @default("ACTIVE")     // ACTIVE, EXPIRED, REVOKED
+  maxDevices Int       @default(5)
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  devices    Device[]
+
+  @@map("licenses")
+}
+
+model Device {
+  id         String   @id @default(uuid())
+  hardwareId String   @unique // SHA-256 hash of hardware info
+  licenseId  String
+  license    License  @relation(fields: [licenseId], references: [id])
+  hostname   String?
+  status     String   @default("ACTIVE") // ACTIVE, REVOKED
+  lastActive DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@map("devices")
+}

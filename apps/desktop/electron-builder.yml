@@ -1,0 +1,53 @@
+appId: com.axiovital.provider-environment
+productName: AxioVital Provider Environment
+copyright: Copyright © 2026 AxioVital Technologies
+
+directories:
+  buildResources: resources
+  output: release
+
+files:
+  - dist/**/*
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+  artifactName: AxioVital-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AxioVital
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: resources/icon.icns
+  artifactName: AxioVital-${version}-${arch}.${ext}
+  category: public.app-category.medical
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  icon: resources/icons
+  artifactName: AxioVital-${version}.${ext}
+  category: Office
+
+publish:
+  provider: generic
+  url: https://releases.axiovital.com/desktop

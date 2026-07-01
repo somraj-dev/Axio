@@ -3,13 +3,14 @@ import { cn } from '@/lib/utils';
 import { 
   X, Pin, PinOff, LayoutDashboard, Users, Calendar, Building2, 
   Stethoscope, FlaskConical, Pill, ShieldCheck, IndianRupee, 
-  UsersRound, Network, BarChart3, Brain, Scale, FileText, Settings, Command
+  UsersRound, Network, BarChart3, Brain, Scale, FileText, Settings, Command,
+  UserCheck
 } from 'lucide-react';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   LayoutDashboard, Users, Calendar, Building2, Stethoscope, FlaskConical, 
   Pill, ShieldCheck, IndianRupee, UsersRound, Network, BarChart3, 
-  Brain, Scale, FileText, Settings,
+  Brain, Scale, FileText, Settings, UserCheck,
 };
 
 export function WorkspaceTabs() {

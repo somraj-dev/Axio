@@ -6,10 +6,12 @@ import {
 import { cn } from '@/lib/utils';
 import { useCommandStore } from '@/stores/commandStore';
 import { useAuthStore } from '@/stores/authStore';
+import { useWorkspaceStore } from '@/stores/workspaceStore';
 
 export function MenuBar() {
   const { open: openCommand } = useCommandStore();
   const { user } = useAuthStore();
+  const { openTab } = useWorkspaceStore();
   const [time, setTime] = useState(new Date());
   const [isMaximized, setIsMaximized] = useState(true);
 
@@ -119,7 +121,10 @@ export function MenuBar() {
       <div className="w-px h-6 bg-ws-border mx-1" />
 
       {/* User Profile */}
-      <button className="no-drag flex items-center gap-2.5 px-2 py-1 rounded-lg hover:bg-ws-surface-secondary transition-colors">
+      <button 
+        onClick={() => openTab('profile', 'Super Admin Profile', 'UserCheck')}
+        className="no-drag flex items-center gap-2.5 px-2 py-1 rounded-lg hover:bg-ws-surface-secondary transition-colors"
+      >
         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center text-white text-xs font-semibold">
           {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
         </div>

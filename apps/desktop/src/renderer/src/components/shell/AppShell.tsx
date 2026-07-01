@@ -17,6 +17,7 @@ import { SettingsModule } from '@/components/modules/SettingsModule';
 import { IntelligenceModule } from '@/components/modules/IntelligenceModule';
 import { ComplianceModule } from '@/components/modules/ComplianceModule';
 import { ReportsModule } from '@/components/modules/ReportsModule';
+import { ProfileModule } from '@/components/modules/ProfileModule';
 
 export function AppShell() {
   const { activeTabId, tabs } = useWorkspaceStore();
@@ -47,6 +48,8 @@ export function AppShell() {
         return <WorkforceModule />;
       case 'settings':
         return <SettingsModule />;
+      case 'profile':
+        return <ProfileModule />;
       case 'intelligence':
         return <IntelligenceModule />;
       case 'compliance':

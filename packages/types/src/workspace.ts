@@ -12,7 +12,8 @@ export type WorkspaceModuleId =
   | 'workforce'
   | 'intelligence'
   | 'compliance'
-  | 'reports';
+  | 'reports'
+  | 'profile';
 
 export interface WorkspaceTab {
   id: string;
